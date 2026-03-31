@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form 1 Submission PDF</title>
+    <style>
+        :root {
+            --primary: #6DB43F;
+            --bg-page: #ffffff;
+            --text-main: #2d3748;
+            --border-color: #cbd5e0;
+        }
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            color: var(--text-main);
+            padding: 40px;
+            background: white;
+            line-height: 1.5;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .form-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .row {
+            display: flex;
+            margin-bottom: 12px;
+        }
+        .label {
+            width: 250px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        .value {
+            flex: 1;
+        }
+        h1 { font-size: 1.5rem; margin: 0; }
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #718096;
+            margin-top: 40px;
+        }
+        .page-break { page-break-before: always; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>The Form 1 Company</h1>
+            <p>Residential Search Authority Submission</p>
+        </div>
+        <div style="text-align: right; font-size: 0.8rem;">
+            Processed on: {{DATE}}
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="card-header">1. Property & Personal Details</div>
+        <div class="card-body">
+            <div class="row"><div class="label">Sale Property Address:</div><div class="value">{{saleAddress}}</div></div>
+            <div class="row"><div class="label">Your Email Address:</div><div class="value">{{yourEmail}}</div></div>
+            <div class="row"><div class="label">Vendor's Full Name(s):</div><div class="value">{{vendorNames}}</div></div>
+            <div class="row"><div class="label">Vendor's Phone:</div><div class="value">{{vendorPhone}}</div></div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="card-header">2. Specific Property Factors</div>
+        <div class="card-body">
+            <div class="row"><div class="label">Auction Date:</div><div class="value">{{auctionDate}}</div></div>
+            <div class="row"><div class="label">Under Contract:</div><div class="value">{{underContract}}</div></div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="card-header">3. Costs & Payment</div>
+        <div class="card-body">
+            <div class="row"><div class="label">Property Title Type:</div><div class="value">{{propertyType}}</div></div>
+            <div class="row"><div class="label">Payment Method:</div><div class="value">{{paymentMethod}}</div></div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="card-header">4. Vendor Questionnaire</div>
+        <div class="card-body">
+            <div class="row"><div class="label">Unregistered Loan/Mortgage?</div><div class="value">{{unregisteredLoan}}</div></div>
+            {{#if lenderName}}
+            <div class="row"><div class="label">Lender Name:</div><div class="value">{{lenderName}}</div></div>
+            {{/if}}
+            <div class="row"><div class="label">Commercial Usage?</div><div class="value">{{commercialUse}}</div></div>
+            {{#if commercialUse1}}
+            <div class="row"><div class="label">Usage Details:</div><div class="value">{{commercialUse1}}</div></div>
+            {{/if}}
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="card-header">5. Signatures</div>
+        <div class="card-body">
+            <div class="row"><div class="label">Vendor 1 Signature:</div><div class="value">{{vendor1Sig}}</div></div>
+            <div class="row"><div class="label">Date signed:</div><div class="value">{{signatureDate}}</div></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 The Form 1 Company - Modernized Submission Record
+    </div>
+</body>
+</html>
