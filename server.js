@@ -44,20 +44,25 @@ if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
  * Finds either Chrome or Edge on the system
  */
 function findBrowser() {
-    const paths = [
-        path.join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
-        path.join(process.env['ProgramFiles(x86)'], 'Microsoft/Edge/Application/msedge.exe'),
-        path.join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'),
-        'chrome.exe',
-        'msedge.exe'
+    // 1. 针对 Linux (Oracle VPC) 的路径
+    const linuxPath = '/usr/bin/google-chrome';
+    if (process.platform === 'linux' && fs.existsSync(linuxPath)) {
+        return linuxPath;
+    }
+
+    // 2. 针对 Windows 的路径 (保留原逻辑)
+    const windowsPaths = [
+        path.join(process.env.LOCALAPPDATA || '', 'Google/Chrome/Application/chrome.exe'),
+        path.join(process.env.ProgramFiles || '', 'Google/Chrome/Application/chrome.exe'),
+        'chrome.exe'
     ];
 
-    for (const p of paths) {
-        if (fs.existsSync(p)) return p;
+    for (const p of windowsPaths) {
+        if (p && fs.existsSync(p)) return p;
     }
-    return 'chrome.exe'; // Fallback to PATH
-}
 
+    return 'google-chrome'; // 最后的兜底
+}
 /**
  * Ultra-Thin PDF Generation via direct CDP
  */
